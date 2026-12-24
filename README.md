@@ -22,6 +22,19 @@
 
 ---
 
+## 下载（Releases）
+
+安装包与一键修补 zip 体积较大，已放在 **Releases**：
+
+- **[v3.14.1-ai.1 发布页](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1)**
+  - `ocs-3.14.1-ai.1-setup-win-x64.exe` — **安装包（推荐）**；沿用原 appId 与数据目录
+  - `ocs-3.14.1-ai.1-setup-win-x64.zip` — 便携版 ZIP
+  - `OCS_APP一键修补_3.14.1-ai.1.zip` — **一键修补程序**（已装 3.14.1 时用，不重装）
+
+各文件 SHA-256 见 Release 说明与下文「版本与指纹」。
+
+---
+
 ## 目录结构
 
 ```text
@@ -42,7 +55,7 @@
 └─ tests/e2e/                   端到端测试脚本 + 结果证据（不含浏览器/测试 profile）
 ```
 
-> **关于安装包**：安装包（exe / 便携 zip）与一键修补的 `payload` 二进制体积较大（数百 MB），**未纳入 Git 仓库**。
+> **关于安装包**：安装包（exe / 便携 zip）与一键修补的 `payload` 二进制体积较大（数百 MB），**未纳入 Git 仓库**，请从 [Releases](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1) 下载。
 > `patcher/OCS_APP一键修补_3.14.1-ai.1/payload-manifest.json` 保留了全部 30 个目标文件的 SHA-256 清单，可用于核验或自行组装 payload。
 
 ---
@@ -94,7 +107,7 @@
 
 ### 1) 已有 OCS Desktop 3.14.1：一键修补（不重装）
 
-1. 将 `patcher/OCS_APP一键修补_3.14.1-ai.1/` 整个文件夹（含 `payload/`，见上）放到本机；
+1. 从 [Releases](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1) 下载 `OCS_APP一键修补_3.14.1-ai.1.zip` 并解压（内含 `payload/` 与 `一键修补OCS.cmd`）；
 2. 双击 `一键修补OCS.cmd`（或运行 `patch-ocs.ps1`）；
 3. 程序会自动查找本机已安装的 OCS Desktop，必要时倒计时关闭其进程，备份后原地覆盖并逐文件校验；
 4. 成功后自动启动 APP；左下角版本应显示 `3.14.1-ai.1`。
@@ -103,8 +116,8 @@
 
 ### 2) 全新安装
 
-运行 `ocs-3.14.1-ai.1-setup-win-x64.exe`（未入库；SHA-256 见上）。  
-便携版解压后运行 `OCS Desktop.exe`；如放在 F: 等盘符无法启动，请用自带的 `启动（无法启动时用）.cmd`（带 `--no-sandbox`）。
+从 [Releases](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1) 下载并运行 `ocs-3.14.1-ai.1-setup-win-x64.exe`（SHA-256 见上）。  
+便携版 ZIP 解压后运行 `OCS Desktop.exe`；如放在 F: 等盘符无法启动，请用压缩包内 `START_If_Cannot_Open.cmd` / `启动（无法启动时用）.cmd`（带 `--no-sandbox`）。
 
 ### 3) 配置 AI 答题
 

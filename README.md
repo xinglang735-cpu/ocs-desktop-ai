@@ -29,7 +29,9 @@
 - **[v3.14.1-ai.1 发布页](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1)**
   - `ocs-3.14.1-ai.1-setup-win-x64.exe` — **安装包（推荐）**；沿用原 appId 与数据目录
   - `ocs-3.14.1-ai.1-setup-win-x64.zip` — 便携版 ZIP
-  - `OCS_APP一键修补_3.14.1-ai.1.zip` — **一键修补程序**（已装 3.14.1 时用，不重装）
+  - `OCS_APP-oneclick-patcher_3.14.1-ai.1.zip` — **一键修补程序**（已装 3.14.1 时用，不重装；解压后目录为 `OCS_APP一键修补_3.14.1-ai.1/`，内含 `payload/` 与 `一键修补OCS.cmd`）
+
+> 注：GitHub Releases 会替换资源文件名里的中文，因此一键修补 zip 的资源名用英文 `OCS_APP-oneclick-patcher_3.14.1-ai.1.zip`；压缩包内容与原交付的 `OCS_APP一键修补_3.14.1-ai.1.zip` 完全一致（SHA-256 见下）。
 
 各文件 SHA-256 见 Release 说明与下文「版本与指纹」。
 
@@ -100,6 +102,7 @@
 | --- | ---: | --- |
 | `ocs-3.14.1-ai.1-setup-win-x64.exe` | 106.56 MB | `9ADB558549652DCD795549A1E3D8D97CE9D0CCB42830C79681C72E0BF16D7898` |
 | `ocs-3.14.1-ai.1-setup-win-x64.zip` | 147.70 MB | `E0195AAFB477BDEF79D3A79E8612F32DDBA0CF1B2B9CEE9A75DDE5601E71A1AB` |
+| `OCS_APP-oneclick-patcher_3.14.1-ai.1.zip`（原 `OCS_APP一键修补_3.14.1-ai.1.zip`） | 156.19 MB | `B79D1E04C3035A6E69B304C1FAC482BB94A77B3FBEDF6D406B88334F2AA2CCE6` |
 
 ---
 
@@ -107,7 +110,7 @@
 
 ### 1) 已有 OCS Desktop 3.14.1：一键修补（不重装）
 
-1. 从 [Releases](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1) 下载 `OCS_APP一键修补_3.14.1-ai.1.zip` 并解压（内含 `payload/` 与 `一键修补OCS.cmd`）；
+1. 从 [Releases](https://github.com/xinglang735-cpu/ocs-desktop-ai/releases/tag/v3.14.1-ai.1) 下载 `OCS_APP-oneclick-patcher_3.14.1-ai.1.zip` 并解压（内含 `payload/` 与 `一键修补OCS.cmd`）；
 2. 双击 `一键修补OCS.cmd`（或运行 `patch-ocs.ps1`）；
 3. 程序会自动查找本机已安装的 OCS Desktop，必要时倒计时关闭其进程，备份后原地覆盖并逐文件校验；
 4. 成功后自动启动 APP；左下角版本应显示 `3.14.1-ai.1`。

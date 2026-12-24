@@ -1,13 +1,6 @@
 MIT License
 
 Copyright (c) 2026 xinglang735-cpu
-  (OCS Desktop AI 答题集成版：新增与修改部分)
-
-Copyright (c) 2022 enncy
-  (OCS 网课助手 / ocsjs — https://github.com/ocsjs/ocsjs)
-
-Copyright (c) 2023-present enncy
-  (OCS Desktop / ocs-desktop — https://github.com/ocsjs/ocs-desktop)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Upstream portions of this repository are derived from the following MIT-licensed
+projects and retain their original copyright notices (see NOTICE.md and the
+LICENSE files in source/ocsjs and source/ocs-desktop):
+
+  Copyright (c) 2022 enncy — ocsjs / OCS 网课助手
+  Copyright (c) 2023-present enncy — ocs-desktop / OCS Desktop

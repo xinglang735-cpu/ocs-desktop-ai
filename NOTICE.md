@@ -29,8 +29,8 @@
 
 本仓库整体以 MIT 许可发布；上游 MIT 许可要求保留版权声明与许可声明。本仓库通过以下方式满足：
 
-- 根目录 [`LICENSE`](LICENSE) 同时列明本仓库修改部分与两个上游项目的版权；
-- `source/ocs-desktop/LICENSE`、`source/ocsjs/LICENSE` 保留上游原始许可文件；
+- 根目录 [`LICENSE`](LICENSE) 为本仓库（修改与新增部分）的 MIT 许可，版权人 xinglang735-cpu，并在末尾列明两个上游项目的版权；
+- `source/ocs-desktop/LICENSE`、`source/ocsjs/LICENSE` 保留上游原始许可文件（Copyright (c) 2023-present enncy、Copyright (c) 2022 enncy）；
 - 本 NOTICE 与仓库历史保留来源说明。
 
 ## 3. 第三方组件

@@ -1,0 +1,158 @@
+{
+    "targetVersion":  "3.14.1-ai.1",
+    "name":  "OCS Desktop",
+    "generatedAt":  "2026-12-23T21:13:36.9770815+08:00",
+    "fileCount":  30,
+    "files":  [
+                  {
+                      "path":  "chrome_100_percent.pak",
+                      "size":  119905,
+                      "sha256":  "d76fe8fa3a14cd73e4c858746e2ab2d2fa6f2df38a906fa5814b50a8a895fc96"
+                  },
+                  {
+                      "path":  "chrome_200_percent.pak",
+                      "size":  197089,
+                      "sha256":  "b74ad439f3d3762657f3ba533a6af3ac63315c838ed46519891366f43d834a0e"
+                  },
+                  {
+                      "path":  "d3dcompiler_47.dll",
+                      "size":  4741488,
+                      "sha256":  "a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb"
+                  },
+                  {
+                      "path":  "dxcompiler.dll",
+                      "size":  25610240,
+                      "sha256":  "281e2416918d96f76d0d2da4e80c893045031f15a07365d92e4aa3f032347daa"
+                  },
+                  {
+                      "path":  "dxil.dll",
+                      "size":  1509760,
+                      "sha256":  "77e039c905030a641e53658a008b74e90635a5ea9b6b79eabd0f2003bdfca59a"
+                  },
+                  {
+                      "path":  "ffmpeg.dll",
+                      "size":  3061248,
+                      "sha256":  "e3fe06b7114ac83aaf83222d7dad251c8366fe530f0a3a29b600253c162b47b8"
+                  },
+                  {
+                      "path":  "icudtl.dat",
+                      "size":  10875024,
+                      "sha256":  "67c332a252ae56e300213753784e4256b201a6bd5156db9eb87a6afda20215f2"
+                  },
+                  {
+                      "path":  "libEGL.dll",
+                      "size":  467968,
+                      "sha256":  "03d96b463118c55286a7a69a91d986bb90fd0059e0a045b4f368fd66f6a72921"
+                  },
+                  {
+                      "path":  "libGLESv2.dll",
+                      "size":  8058880,
+                      "sha256":  "3572e5645188893f191434deb5c28849e360eb9cca19fe486e6ac5746277f1d4"
+                  },
+                  {
+                      "path":  "LICENSE.electron.txt",
+                      "size":  1096,
+                      "sha256":  "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+                  },
+                  {
+                      "path":  "LICENSES.chromium.html",
+                      "size":  20313960,
+                      "sha256":  "c971fa90cb787337e9df73773f3b43cd5621f035e53cded439bd927b3b759e0c"
+                  },
+                  {
+                      "path":  "locales/en-GB.pak",
+                      "size":  559903,
+                      "sha256":  "7d3f5c381b1ec39bc57d6cee58f9bd69be9b36aa98ffca0b94e81f4df92e5388"
+                  },
+                  {
+                      "path":  "locales/en-US.pak",
+                      "size":  566095,
+                      "sha256":  "74404352908184e834397df60b238f23462e77d69ac4136b4f20af2db6191436"
+                  },
+                  {
+                      "path":  "locales/zh-CN.pak",
+                      "size":  571748,
+                      "sha256":  "e2c2d278e66e1cd806f707259fabf8fed43f0e2e04edb23e4808c46fb872d8d7"
+                  },
+                  {
+                      "path":  "OCS Desktop.exe",
+                      "size":  239636992,
+                      "sha256":  "be26ea26d9ea45cdf8bae7356e43d3d57ac401459969c277af8af9c9b946ba6d"
+                  },
+                  {
+                      "path":  "resources.pak",
+                      "size":  7236872,
+                      "sha256":  "b88115979b34be771ce2547a550cc46cb11fa19882e02f54f84a5471fa94f9f3"
+                  },
+                  {
+                      "path":  "resources/app.asar",
+                      "size":  48684559,
+                      "sha256":  "31b22cbdff985b12954d44e46db63b5d47020e8213198078de0755e724f7ded2"
+                  },
+                  {
+                      "path":  "resources/app.asar.unpacked/node_modules/keytar/build/Release/keytar.node",
+                      "size":  707584,
+                      "sha256":  "90e35de89ab5e5f9290e4ff1bbadcf221a82b2aa0d9b922187dc980adff3c831"
+                  },
+                  {
+                      "path":  "resources/app.asar.unpacked/node_modules/keytar/lib/keytar.js",
+                      "size":  1038,
+                      "sha256":  "e858194902d632e217b60b913829865749568fd43aee2d65bf7ffcefd7b1d6ae"
+                  },
+                  {
+                      "path":  "resources/app.asar.unpacked/node_modules/keytar/LICENSE.md",
+                      "size":  1055,
+                      "sha256":  "224fcc506ef97afd088b487edab374abcad7e3d4de55fb8cce4f04328397213f"
+                  },
+                  {
+                      "path":  "resources/app.asar.unpacked/node_modules/keytar/package.json",
+                      "size":  891,
+                      "sha256":  "01669e30d6ab8090eec8461ebbce8d65828e0e9b182021b603ad42e87820027c"
+                  },
+                  {
+                      "path":  "resources/app.asar.unpacked/out/main/script.js",
+                      "size":  59669,
+                      "sha256":  "5cc0faa2b3f1643414b03801c4a78ba2772501907b42b3fa40e9bb9aa832e847"
+                  },
+                  {
+                      "path":  "resources/app-update.yml",
+                      "size":  120,
+                      "sha256":  "dfb03713619b63e07584a0a9de335f38e8d8e6da939f7e88653acab8bd2b8656"
+                  },
+                  {
+                      "path":  "resources/elevate.exe",
+                      "size":  107520,
+                      "sha256":  "9b1fbf0c11c520ae714af8aa9af12cfd48503eedecd7398d8992ee94d1b4dc37"
+                  },
+                  {
+                      "path":  "snapshot_blob.bin",
+                      "size":  365744,
+                      "sha256":  "d1f8c4632eee6f229636ac7328faa987d7a6504d07a5901d974aaa8be8878292"
+                  },
+                  {
+                      "path":  "Uninstall OCS Desktop.exe",
+                      "size":  172195,
+                      "sha256":  "906a6c09e789aef1294eb8f995e37141e36f82075f0bcae1863a17b5af1ce269"
+                  },
+                  {
+                      "path":  "v8_context_snapshot.bin",
+                      "size":  740304,
+                      "sha256":  "f177d4f18d4ad98c0bdb3d3bf5d201ade11ad51d5bd9ad398798c9603bd1ba18"
+                  },
+                  {
+                      "path":  "vk_swiftshader.dll",
+                      "size":  5505536,
+                      "sha256":  "77bd92d2907838f28b5129b7db97aa60231a4a83e937ca3021d64f0e9b6e5fa5"
+                  },
+                  {
+                      "path":  "vk_swiftshader_icd.json",
+                      "size":  106,
+                      "sha256":  "32d83ff113fef532a9f97e0d2831f8656628ab1c99e9060f0332b1532839afd9"
+                  },
+                  {
+                      "path":  "vulkan-1.dll",
+                      "size":  924160,
+                      "sha256":  "d8a97caf702f79fd186350782fe95f6b75506b1c32814e789347445c8617b1e0"
+                  }
+              ]
+}

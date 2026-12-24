@@ -1,0 +1,45 @@
+{
+	"name": "@ocsjs/core",
+	"version": "5.0.0",
+	"description": "core package of ocs",
+	"main": "./lib/index.js",
+	"types": "./lib/index.d.ts",
+	"files": [
+		"lib",
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ocsjs/ocsjs.git"
+	},
+	"keywords": [
+		"ocs",
+		"script",
+		"playwright",
+		"puppeteer",
+		"electron",
+		"vue",
+		"ant-design-vue",
+		"typescript"
+	],
+	"author": "enncy",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/ocsjs/ocsjs/issues"
+	},
+	"homepage": "https://github.com/ocsjs/ocsjs#readme",
+	"devDependencies": {
+		"@types/string-similarity": "^4.0.0",
+		"@types/tampermonkey": "^4.0.5",
+		"dotenv": "^16.0.3",
+		"rollup-plugin-visualizer": "^5.9.0",
+		"typedoc": "^0.23.23",
+		"vite": "^2.9.15",
+		"vite-plugin-banner": "^0.6.1"
+	},
+	"dependencies": {
+		"easy-us": "1.2.1",
+		"playwright-core": "^1.40.1",
+		"string-similarity": "^4.0.4"
+	}
+}

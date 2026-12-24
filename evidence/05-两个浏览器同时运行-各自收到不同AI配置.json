@@ -1,0 +1,38 @@
+﻿[
+    {
+        "browser":  "ai-b1",
+        "url":  "http://localhost:18080/test?b=ai-b1",
+        "environment":  "playwright",
+        "httpStatus":  200,
+        "model":  "model-browser-one",
+        "apiKey":  "key-browser-one",
+        "baseUrl":  "http://127.0.0.1:18080/v1",
+        "answerMode":  "ai",
+        "sendImage":  false,
+        "note":  "测试用假密钥；报告已移除本地令牌"
+    },
+    {
+        "browser":  "ai-b2",
+        "url":  "http://localhost:18080/test?b=ai-b2",
+        "environment":  "playwright",
+        "httpStatus":  200,
+        "model":  "model-browser-two",
+        "apiKey":  "key-browser-two",
+        "baseUrl":  "http://127.0.0.1:18080/v1",
+        "answerMode":  "ai",
+        "sendImage":  false,
+        "note":  "测试用假密钥；报告已移除本地令牌"
+    },
+    {
+        "browser":  "ocs-sync",
+        "url":  "http://mock.chaoxing.com:18080/test?b=ocs-sync",
+        "environment":  "playwright",
+        "httpStatus":  200,
+        "model":  "model-ocs-sync",
+        "apiKey":  "key-ocs-sync",
+        "baseUrl":  "http://127.0.0.1:18080/v1",
+        "answerMode":  "both",
+        "sendImage":  true,
+        "note":  "测试用假密钥；报告已移除本地令牌"
+    }
+]

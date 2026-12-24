@@ -1,0 +1,12 @@
+﻿{
+    "browser":  "ai-b2",
+    "url":  "http://localhost:18080/test?b=ai-b2",
+    "environment":  "playwright",
+    "httpStatus":  200,
+    "model":  "global-model",
+    "apiKey":  "global-key",
+    "baseUrl":  "http://127.0.0.1:18080/v1",
+    "answerMode":  "ai",
+    "sendImage":  false,
+    "note":  "二号浏览器切回「跟随全局」并重启后收到的配置为全局默认值"
+}

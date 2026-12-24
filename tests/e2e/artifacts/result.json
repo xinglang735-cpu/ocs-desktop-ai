@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-23T10:31:24.668Z",
+  "userscriptVersion": "5.11.0",
+  "scriptManager": "ScriptCat 1.5.1",
+  "chrome": "Chrome for Testing 137.0.7151.55",
+  "config": {
+    "mode": "ai",
+    "baseUrl": "http://127.0.0.1:18080/v1",
+    "model": "mock-model",
+    "apiKey": "(fake)"
+  },
+  "finalState": {
+    "selected": [
+      "2"
+    ],
+    "submitted": true,
+    "confirmed": true,
+    "submitCalls": 1,
+    "iframeInputs": [
+      {
+        "value": "A",
+        "checked": true,
+        "checkedAttr": "checked"
+      },
+      {
+        "value": "B",
+        "checked": false,
+        "checkedAttr": null
+      }
+    ],
+    "submittedText": "已提交",
+    "confirmedText": "已确认"
+  },
+  "apiRequests": [
+    {
+      "authorization": "Bearer fake-key",
+      "model": "mock-model",
+      "messageCount": 2,
+      "promptHasQuestion": true,
+      "promptHasOptions": true,
+      "responseContent": "先看选项：A 是 2，B 是 3。1+1=2，所以 B 不对，故选 A。",
+      "messagePreview": "[{\"role\":\"system\",\"content\":\"你是一个严谨的答题助手。请只依据题目和给出的选项作答，不要编造题目中没有的信息。\\n优先只输出一个 JSON 对象，不要输出 Markdown 代码块，也不要在 JSON 前后添加解释文字。\\nJSON 格式：{\\\"answers\\\":[\\\"...\\\"],\\\"confidence\\\":0.0}\\n如果无法严格输出 JSON，请把最终答案放在最后一行，写成“最终答案：X”的形式。\\n作答规则：\\n1. 单选题、判断题：answers 只包含 1 个正确选项的字母（A、B、C…）。\\n2. 多选题：answers 包含全部正确选项的字母，并按字母升序排列。\\n3. 填空题：answers 按空格顺序给出每个空的答案文本，不要带“1.”之类题号。\\n4. confidence 表示你对答案的把握，取值 0 到 1。\\n5. 题目信息不足时，仍然给出最可能的答案，但把 confidence 调低。\"},{\"role\":\"user\",\"content\":\"题型：单选题\\n题目：\\n1 + 1 等于多少？\\n\\n选项（A 对应第 1 个选项"
+    }
+  ],
+  "assertions": {
+    "selectedCorrectOption": true,
+    "radioAChecked": true,
+    "submitted": true,
+    "confirmed": true,
+    "apiCalledWithFakeKey": true,
+    "apiCalledWithMockModel": true,
+    "apiPromptContainsQuestion": true,
+    "apiPromptContainsOptions": true,
+    "apiReturnedReasoningText": true
+  },
+  "screenshots": [
+    "01-ai-settings.png",
+    "02-question-page.png",
+    "03-answer-selected.png",
+    "04-submitted.png"
+  ],
+  "serverLog": [
+    "2026-12-23T10:31:11.481Z POST /v1/chat/completions auth=Bearer fake-key model=mock-model bytes=599"
+  ]
+}

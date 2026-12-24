@@ -1,0 +1,32 @@
+旧官方 OCS 脚本 → 内置 AI 版迁移验证（最终版 3.14.1-ai.1）
+=========================================================
+
+前提（隔离复制的旧用户数据）：
+- 脚本列表原有 1 条：https://cdn.ocsjs.com/ocs.user.js，版本 5.11.0，启用。
+- 无浏览器。
+- 复制用户数据后启动新版，新增/启动测试浏览器（触发 env-bootstrap）。
+
+迁移前（应用内脚本列表）：
+[
+  { "url": "https://cdn.ocsjs.com/ocs.user.js", "version": "5.11.0" }
+]
+
+迁移后（应用内脚本列表）：
+[
+  {
+    "url": "http://localhost:15319/ocs-ai/ocs.user.js",
+    "version": "5.11.1-ai.1",
+    "name": "OCS 网课助手",
+    "enable": true
+  }
+]
+
+测试浏览器页面读取：
+- 地址：http://localhost:18080/test?b=ai-b1
+- /ocs-environment => { "environment": "playwright" }
+- /ocs-ai-config => 200，返回该浏览器配置（AI 默认未启用，因此 enabled=false）
+
+结论：
+- URL 已由官方 CDN 迁移为软件本地托管的 AI 版；
+- info.version 已更新为 5.11.1-ai.1；
+- 未产生第二个同名脚本条目。

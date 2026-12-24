@@ -1,0 +1,8 @@
+# 依赖目录（本仓库的 source/ 为干净源码快照，不含 node_modules）
+node_modules/
+
+# 系统 / 编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/

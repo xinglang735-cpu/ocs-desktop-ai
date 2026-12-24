@@ -1,0 +1,214 @@
+import { store } from '../store';
+import type { ResourceFile } from '@ocs-desktop/common/web';
+import { bridge } from './bridge';
+import { Environment } from './environment';
+import { installExtensions } from './extension';
+import { addScriptFromUrl } from './user-scripts';
+import { useEnvironmentDetect } from '../composables/useEnvironmentDetect';
+import { Status } from './statusBar';
+import { onRendererEvent } from './ipc';
+import { ensureBuiltinChromeHealthy } from './browser-repair';
+
+/** 内置 AI 版 OCS 用户脚本的固定名称（与脚本 metadata @name 一致） */
+const AI_OCS_SCRIPT_NAME = 'OCS 网课助手';
+/** 内置 AI 版 OCS 用户脚本的版本（与 resources/ai/ocs.user.js 的 @version 一致） */
+const AI_OCS_SCRIPT_VERSION = '5.11.1-ai.1';
+
+/**
+ * 确保脚本列表中存在内置 AI 版 OCS 脚本：
+ * - 桌面端 AI 定制版不再依赖官方 CDN 脚本，也不因列表里已有其他脚本而跳过；
+ * - 若用户此前安装过官方 OCS（cdn.ocsjs.com/ocs.user.js），就地把该条目迁移到内置版本，
+ *   清空安装版本记录以触发下一次启动时更新为 AI 版，避免出现两个同名脚本互相覆盖。
+ */
+async function ensureOfficialAIScript(officialScript: ResourceFile): Promise<boolean> {
+	const scripts = store.render.scripts;
+	const existing = scripts.find(
+		(s) =>
+			s.url === officialScript.url ||
+			s.info?.name === AI_OCS_SCRIPT_NAME ||
+			/\/ocs\.user\.js(\?|#|$)/i.test(s.url || '') ||
+			/\/ocs\.user\.js(\?|#|$)/i.test(s.info?.code_url || '')
+	);
+	if (existing) {
+		existing.enable = true;
+		if (existing.url !== officialScript.url) {
+			console.log('[env-bootstrap] 迁移官方 OCS 脚本到内置 AI 版', existing.url, '=>', officialScript.url);
+			existing.url = officialScript.url;
+			existing.isLocalScript = false;
+			existing.isInternetLinkScript = true;
+			existing.lastInstalledVersion = undefined;
+		}
+		// 无论是否发生 URL 迁移，都把展示用的脚本信息对齐到内置 AI 版本；
+		// 否则旧版官方脚本的 info.version 仍为 5.11.0，脚本列表会显示误导性的旧版本号。
+		const info = existing.info;
+		if (info) {
+			info.id = info.id ?? existing.id;
+			info.name = AI_OCS_SCRIPT_NAME;
+			info.url = officialScript.url;
+			info.code_url = officialScript.url;
+			info.version = AI_OCS_SCRIPT_VERSION;
+		} else {
+			existing.info = {
+				id: existing.id,
+				name: AI_OCS_SCRIPT_NAME,
+				url: officialScript.url,
+				code_url: officialScript.url,
+				license: '',
+				version: AI_OCS_SCRIPT_VERSION,
+				description: '',
+				authors: [],
+				ratings: 0,
+				daily_installs: 0,
+				total_installs: 0,
+				create_time: 0,
+				update_time: 0
+			};
+		}
+		return true;
+	}
+	try {
+		console.log('[env-bootstrap] 自动添加内置 AI 版 OCS 脚本');
+		return await addScriptFromUrl(officialScript.url);
+	} catch (e) {
+		console.error('内置 AI 版 OCS 脚本添加失败：', e);
+		return false;
+	}
+}
+/**
+ * 环境被动检测与自动补全（启动浏览器时由 Browser.launch 调用）。
+ *
+ * 设计目标：用户对环境无感——
+ * - 环境就绪时零打扰（检测全部通过则直接返回，无任何提示）；
+ * - 缺失时全自动补全，进度展示在右下角状态栏（Status.loading），
+ *   不使用弹窗阻挡用户屏幕；
+ * - 并发启动共享同一次补全（模块级 in-flight Promise），批量启动不重复执行。
+ *
+ * 失败分级：
+ * - 浏览器二进制不可用（无可用浏览器且内置浏览器安装失败）→ 抛错，中断启动；
+ * - 脚本管理器/官方脚本补全失败（多为弱网）→ 仅告警，允许启动，下次启动重试。
+ */
+
+/** 并发启动共享的进行中 Promise */
+let inFlight: Promise<void> | null = null;
+
+/** 启动前确保环境就绪（浏览器二进制/脚本管理器拓展/官方用户脚本） */
+export function ensureEnvironmentReady(): Promise<void> {
+	if (!inFlight) {
+		inFlight = doEnsure().finally(() => {
+			inFlight = null;
+		});
+	}
+	return inFlight;
+}
+
+async function doEnsure(): Promise<void> {
+	// 内置拓展完整性校验（asar 基准）：每次启动浏览器前对已释放拓展重算指纹，
+	// 篡改/损坏自动从 asar 重释放；失败仅告警不阻断（检测环节会兜底按需安装）
+	try {
+		const results = await bridge.bundledExtensions.verifyIntegrity();
+		for (const r of results || []) {
+			if (r.status === 'repaired') console.warn(`内置拓展 ${r.id} 已被篡改/损坏，已自动修复`);
+			if (r.status === 'failed') console.error(`内置拓展 ${r.id} 完整性修复失败：${r.error}`);
+		}
+	} catch (e) {
+		console.error('内置拓展完整性校验失败：', e);
+	}
+
+	// 内置浏览器文件完整性检查：被杀毒软件删改（chrome.exe 仍在但资源文件损坏）时
+	// 弹窗引导「删除 + 重新下载安装」修复；修复成功则继续启动，用户取消则中断本次启动
+	if (!(await ensureBuiltinChromeHealthy())) {
+		throw new Error('内置浏览器文件已损坏，已取消本次启动。可重新点击启动并选择「立即修复」。');
+	}
+
+	// 远程资源信息仅「官方脚本补全」与「远程拓展清单」需要；离线/弱网时降级为纯本地检测：
+	// 浏览器与拓展检测均支持本地路径（getSupportedExtension 有本地目录扫描兜底），
+	// 本地环境完整则直接放行，不再因拉取远程信息失败而中断启动
+	await Environment.init();
+	const offline = !Environment.infos.value;
+	if (offline) {
+		console.warn('[env-bootstrap] 远程资源信息不可用（离线/弱网），降级为本地环境检测');
+	}
+
+	// 先静默检测，全部就绪则零打扰直接返回
+	const [browserSupported, supportedExtension] = await Promise.all([
+		Environment.isCurrentBrowserSupported(),
+		Environment.getSupportedExtension()
+	]);
+	// AI 定制版官方脚本为安装包内置资源（本地服务托管），不依赖外网；
+	// 无论脚本列表里是否已有其他脚本，都要确保内置 AI 版 OCS 存在并启用。
+	const officialScript = await Environment.getValidUserScript();
+	const scriptInstalled = officialScript ? await ensureOfficialAIScript(officialScript) : true;
+	if (browserSupported && supportedExtension && scriptInstalled) {
+		return;
+	}
+
+	// 有缺失项：状态栏展示进度并自动补全（无弹窗、无确认框）
+	const setProgress = (text: string) => Status.loading(text);
+	setProgress('正在自动准备环境...');
+
+	// 内置浏览器安装进度（主进程 IPC 推送）实时展示
+	const offChromeProgress = onRendererEvent('builtin-chrome-install-progress', (progress) => {
+		if (progress?.message) setProgress(progress.message);
+	});
+
+	try {
+		// 1. 浏览器二进制：当前路径不受支持时自动切换可用浏览器，都没有则安装内置浏览器
+		if (!browserSupported) {
+			const supportedBrowser = await Environment.getSupportedBrowser();
+			if (supportedBrowser) {
+				store.render.setting.launchOptions.executablePath = supportedBrowser.path;
+				setProgress(`已切换浏览器：${supportedBrowser.name}`);
+			} else if (offline) {
+				// 离线且本地无可用浏览器：内置浏览器必须联网下载，给出明确指引后中断
+				throw new Error(
+					'离线状态下未检测到可用浏览器，无法下载安装内置浏览器。请联网后重试，或在「设置 → 浏览器设置」中手动指定浏览器路径。'
+				);
+			} else {
+				setProgress('未检测到可用浏览器，正在下载安装内置浏览器（约 150MB）...');
+				const executablePath: string = await bridge.methods.installBuiltinChrome();
+				store.render.setting.launchOptions.executablePath = executablePath;
+				setProgress('内置浏览器安装完成。');
+			}
+		}
+
+		// 2. 脚本管理器拓展：未安装或非 MV3 时自动从 asar 释放官方内置拓展（释放本身无网络下载）
+		if (!supportedExtension) {
+			setProgress('正在安装脚本管理器拓展...');
+			try {
+				const bundled = await bridge.bundledExtensions.list();
+				if (offline) {
+					// 离线：远程资源清单不可用，直接释放首个内置拓展（asar 释放为纯本地操作）
+					if (!bundled.length) throw new Error('无可用内置脚本管理器');
+					await bridge.bundledExtensions.install(bundled[0].id);
+				} else {
+					const extensions = await Environment.getExtensions();
+					// 默认安装远程列表中首个有内置包的拓展（当前为 ScriptCat）
+					const defaultExtension = extensions.find((e) => bundled.some((b) => b.id === e.id));
+					if (!defaultExtension) throw new Error('无可用内置脚本管理器');
+					const installed = await installExtensions(extensions, defaultExtension, { force_install: true });
+					if (!installed) throw new Error('安装流程未返回安装路径');
+				}
+			} catch (e) {
+				console.error('脚本管理器自动安装失败：', e);
+				setProgress('脚本管理器安装失败（可稍后在「设置 → 应用中心」手动安装），将继续启动浏览器...');
+			}
+		}
+
+		// 3. 内置 AI 版 OCS 用户脚本：缺失/迁移后由 worker 在启动时安装（启动时由 worker 注入）
+		if (!scriptInstalled && officialScript) {
+			setProgress(`正在准备内置 AI 版 OCS 脚本：${officialScript.name}...`);
+			try {
+				await ensureOfficialAIScript(officialScript);
+			} catch (e) {
+				console.error('内置 AI 版 OCS 脚本自动准备失败：', e);
+				setProgress('内置 AI 版 OCS 脚本准备失败（可稍后手动添加），将继续启动浏览器...');
+			}
+		}
+	} finally {
+		offChromeProgress();
+		Status.clear();
+	}
+
+	// 补全后刷新环境检测状态（供新手引导等展示层感知）
+	useEnvironmentDetect().updateEnvironmentDetect();
+}

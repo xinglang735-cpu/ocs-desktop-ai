@@ -27,8 +27,8 @@
 ```text
 .
 ├─ README.md                    本文件
-├─ LICENSE                      MIT（本仓库修改部分 + 上游 MIT 声明）
-├─ NOTICE.md                    版权、上游归属、第三方组件与商标声明
+├─ LICENSE                      MIT（本仓库新增与修改部分）
+├─ NOTICE.md                    版权、上游归属、第三方组件与商标声明（含上游 MIT 版权）
 ├─ ai-script/                   内置 AI 版 OCS 用户脚本（可直接查看）
 │  ├─ ocs.user.js               5.11.1-ai.1，1,015,332 字节
 │  └─ ocs.meta.js
